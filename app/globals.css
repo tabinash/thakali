@@ -1,0 +1,73 @@
+@import "tailwindcss";
+
+/* @import 'segoe-fonts'; */
+:root {
+  --font-geist-sans: 'Segoe UI', sans-serif;
+  --font-geist-mono: 'Segoe UI Mono', monospace;
+}
+
+:root {
+  --background: #ffffff;
+  --foreground: #171717;
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --font-sans: var(--font-geist-sans);
+  --font-mono: var(--font-geist-mono);
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --background: #0a0a0a;
+    --foreground: #ededed;
+  }
+}
+
+body {
+  background: var(--background);
+  color: var(--foreground);
+  font-family: var(--font-geist-sans), Helvetica, sans-serif;
+}
+
+
+/* Light muddy gradient from top & bottom */
+.bg-muddy-edges {
+  --muddy-base: #f7f1e6;       /* paper base */
+  --amber-top: rgba(243, 201, 105, 0.28);
+  --amber-btm: rgba(217, 179, 126, 0.26);
+  --clay-hint: rgba(114, 84, 60, 0.08);
+
+  background-color: var(--muddy-base);
+  background-image:
+    linear-gradient(to bottom, var(--amber-top), rgba(243,201,105,0.18) 12%, rgba(243,201,105,0.08) 22%, transparent 42%),
+    linear-gradient(to top, var(--amber-btm), rgba(217,179,126,0.16) 12%, rgba(217,179,126,0.06) 22%, transparent 42%),
+    radial-gradient(700px 320px at 18% 0%, var(--clay-hint), transparent 70%),
+    radial-gradient(700px 320px at 82% 100%, rgba(114,84,60,0.06), transparent 70%);
+  position: relative;
+  overflow: hidden;
+}
+
+/* Subtle grain */
+.bg-muddy-edges::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background-image:
+    repeating-linear-gradient(0deg, rgba(0,0,0,0.02) 0 1px, transparent 1px 3px),
+    repeating-linear-gradient(90deg, rgba(0,0,0,0.018) 0 1px, transparent 1px 3px);
+  mix-blend-mode: multiply;
+  opacity: .45;
+}
+
+/* Overlay version for image sections (transparent middle) */
+.muddy-edges-overlay {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background-image:
+    linear-gradient(to bottom, rgba(243,201,105,.32), rgba(243,201,105,.18) 14%, rgba(243,201,105,.06) 26%, transparent 46%),
+    linear-gradient(to top, rgba(217,179,126,.30), rgba(217,179,126,.16) 14%, rgba(217,179,126,.06) 26%, transparent 46%);
+}
